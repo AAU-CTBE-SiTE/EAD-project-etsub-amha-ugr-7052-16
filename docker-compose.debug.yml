@@ -1,0 +1,3 @@
+services:
+  jaeger:
+    ports: ["16686:16686"]

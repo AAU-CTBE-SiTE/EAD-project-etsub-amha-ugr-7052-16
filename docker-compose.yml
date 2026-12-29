@@ -1,0 +1,47 @@
+services:
+  config-server:
+    build: ./config-server
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      CONFIG_SERVER_URL: http://config-server:8888
+      OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+      CONFIG_REPO_URI: ${CONFIG_REPO_URI}
+      CONFIG_REPO_USERNAME: ${CONFIG_REPO_USERNAME}
+      CONFIG_REPO_TOKEN: ${CONFIG_REPO_TOKEN}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8888/actuator/health"]
+      interval: 10s
+      retries: 15
+      start_period: 30s
+  eureka-server:
+    build: ./eureka-server
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      CONFIG_SERVER_URL: http://config-server:8888
+      OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8761/actuator/health"]
+      interval: 10s
+      retries: 15
+      start_period: 30s
+    depends_on:
+      config-server:
+        condition: service_healthy
+  gateway:
+    build: ./gateway
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      CONFIG_SERVER_URL: http://config-server:8888
+      OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN}
+    ports: ["8080:8080"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      retries: 15
+      start_period: 30s
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0

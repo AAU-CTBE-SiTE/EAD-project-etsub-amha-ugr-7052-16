@@ -1,0 +1,21 @@
+# Spec checklist ([~] = started, not verified)
+- [~] Config Server + GitHub config repo, dev/docker profiles
+- [~] Eureka and Gateway, CORS only at Gateway
+- [~] Only Gateway and frontend publish ports
+- [ ] 3+ business services: auth-user, project, design-resource, ai
+- [ ] OpenFeign/RestClient with timeouts and fallbacks
+- [ ] JPA, database per service, relationships, pagination/filtering, @Transactional
+- [ ] JPQL and EntityManager (class topics)
+- [ ] Request/response DTOs, @Valid, @RestControllerAdvice with ProblemDetail
+- [ ] Stateless JWT, BCrypt, ADMIN/DESIGNER/REVIEWER roles
+- [ ] Spring AI + Ollama with @Tool calls using forwarded JWT, timeout and error
+- [ ] Springdoc per service with JWT scheme, aggregated Swagger UI, Postman collection
+- [~] OpenTelemetry to Jaeger, traceId in logs, DB spans, screenshot
+- [~] Actuator health and metrics
+- [ ] JUnit 5 + Mockito, 2-3 integration tests
+- [ ] Frontend: login, protected/role-aware routes, create/state changes/paged list/detail, AI screen, loading/empty/error states, API base URL env var
+- [~] Multi-stage non-root Dockerfiles (frontend too), Compose with healthchecks and named volumes
+- [~] .env.example; secrets only from env / GitHub secrets
+- [~] CI: build, test, package; images on main; green on final commit
+- [ ] README (diagram, quick start, env vars, test users, CI badge), DEPLOYMENT.md, OpenAPI JSON
+- [ ] Repo naming, incremental commits, defense practice
